@@ -16,15 +16,15 @@ No test suite is configured.
 
 ## Architecture
 
-This is a single-page React app (Vite + React 19) with all logic in one file: `src/App.jsx`.
+Single-page React app (Vite + React 19). Components live in `src/`:
 
-**State** (all in `App` component):
-- `transactions` — array of `{ id, description, amount, type, category, date }`. `amount` is stored as a string, which causes a bug: `reduce` concatenates instead of summing (arithmetic requires `parseFloat(t.amount)`).
-- Form state: `description`, `amount`, `type`, `category`
-- Filter state: `filterType`, `filterCategory`
+- **`App.jsx`** — root component; owns the `transactions` state array and passes it down. No other state lives here.
+- **`Summary.jsx`** — receives `transactions`, computes `totalIncome`, `totalExpenses`, and `balance` internally.
+- **`TransactionForm.jsx`** — owns its own form state (`description`, `amount`, `type`, `category`); calls `onAdd(transaction)` prop on submit.
+- **`TransactionList.jsx`** — receives `transactions`, owns filter state (`filterType`, `filterCategory`) internally.
 
-**Data flow**: transactions are filtered client-side on render; no persistence (state resets on reload).
+**Transaction shape**: `{ id, description, amount, type, category, date }` — `amount` is a number, `type` is `"income"` or `"expense"`, `category` is one of `["food", "housing", "utilities", "transport", "entertainment", "salary", "other"]`.
 
-**Styling**: plain CSS in `src/App.css` — no CSS framework. `.income-amount` / `.expense-amount` classes are shared between the summary cards and table rows.
+**Styling**: plain CSS in `src/App.css` — no CSS framework. `.income-amount` / `.expense-amount` classes are shared between summary cards and table rows.
 
-This is a course starter project intentionally containing a bug (amount string vs number), poor UI, and messy code.
+No persistence — state resets on reload.
